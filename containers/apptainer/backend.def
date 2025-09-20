@@ -1,0 +1,19 @@
+Bootstrap: docker
+From: eclipse-temurin:17-jre
+
+%help
+  Backend runtime image for code-translation backend.
+
+%post
+  apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
+  mkdir -p /opt/app
+
+%labels
+  Author="You"
+  App="code-translation-backend"
+
+%environment
+  export APP_JAR=/opt/app/app.jar
+
+%runscript
+  exec java -jar "$APP_JAR" "$@"

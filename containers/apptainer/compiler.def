@@ -1,0 +1,18 @@
+Bootstrap: docker
+From: openjdk:11-jdk
+
+%help
+  Compiler image providing javac; extend for other languages as needed.
+
+%post
+  apt-get update && apt-get install -y --no-install-recommends build-essential && rm -rf /var/lib/apt/lists/*
+  mkdir -p /workspace
+
+%labels
+  App="code-translation-compiler"
+
+%environment
+  export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+%runscript
+  exec "$@"
